@@ -20,10 +20,10 @@ export default function Footer({backgroundColor = '#fff', textColor = '#222'}) {
           <TransitionLink href="/" className="hover:underline">Accueil</TransitionLink>
           <TransitionLink href="/paints" className="hover:underline">Peintures</TransitionLink>
           <TransitionLink href="/#about" className="hover:underline">À propos</TransitionLink>
-          <TransitionLink href="/contact" className="hover:underline">Contact</TransitionLink>
+          <a href="/contact" className="hover:underline">Contact</a>
         </div>
         <nav className="flex items-center gap-6">
-          <a href="mailto:contact@ophelia.com"
+          <a href="mailto:hugodemontpro@gmail.com"
              className="hover:text-gray-700"
              aria-label="Email"
              style={{color: textColor}}
@@ -38,7 +38,7 @@ export default function Footer({backgroundColor = '#fff', textColor = '#222'}) {
           >
             <Github className="h-5 w-5"/>
           </a>
-          <a href="https://instagram.com" target="_blank"
+          <a href="https://instagram.com/demont_hugo" target="_blank"
              rel="noopener noreferrer"
              className="hover:text-gray-700"
              aria-label="Instagram"

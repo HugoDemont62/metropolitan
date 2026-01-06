@@ -5,6 +5,7 @@ import { getAllPaints } from '@/requests/paints';
 import { gsap } from 'gsap';
 import { ChevronLeft, ChevronRight, Info } from 'lucide-react';
 import TransitionLink from '@/Animation/TransitionLink';
+import Link from 'next/link';
 
 function getRandomPaints(paints, count = 8) {
   return paints
@@ -123,11 +124,11 @@ export default function Slider() {
                     transition: 'transform 0.3s ease-out',
                     zIndex: isCurrent ? 10 : 1,
                   }}
-                  onClick={() => goToSlide(index)}
                 >
                   {/* Cadre du tableau */}
-                  <div
-                    className="relative w-full h-full rounded-2xl overflow-hidden shadow-2xl bg-gradient-to-br from-amber-50 to-amber-100"
+                  <Link
+                    href={`/paints/${paint.slug || paint.id || index}`}
+                    className="relative w-full h-full block rounded-2xl overflow-hidden shadow-2xl bg-gradient-to-br from-amber-50 to-amber-100"
                     style={{
                       padding: '20px',
                       border: '8px solid #8B4513',
@@ -135,27 +136,37 @@ export default function Slider() {
                         ? '0 25px 50px rgba(0,0,0,0.4), inset 0 0 20px rgba(139, 69, 19, 0.3)'
                         : '0 15px 30px rgba(0,0,0,0.2), inset 0 0 10px rgba(139, 69, 19, 0.2)'
                     }}
+                    data-mouse={isCurrent ? 'media' : undefined}
+                    data-mouse-text={isCurrent ? 'Voir' : undefined}
+                    onClick={(e) => {
+                      // Si ce n'est pas la slide courante, empêcher la navigation et recentrer la slide
+                      if (!isCurrent) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        goToSlide(index);
+                      } else {
+                        // laisser la navigation normale (Link) se produire
+                      }
+                    }}
                   >
                     {/* Image du tableau */}
                     <div className="relative w-full h-[85%] rounded-lg overflow-hidden">
-                      <TransitionLink href={`/paints/${paints[currentIndex].slug}`}>
-                        <img
-                          src={paint.image}
-                          alt={paint.title}
-                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                          style={{
-                            filter: isCurrent ? 'brightness(1)' : 'brightness(0.7)',
-                          }}
-                        />
+                      <img
+                        src={paint.image}
+                        alt={paint.title}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        style={{
+                          filter: isCurrent ? 'brightness(1)' : 'brightness(0.7)',
+                        }}
+                      />
 
-                        {/* Overlay avec info au hover */}
-                        <div className={`absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center ${isCurrent ? '' : 'pointer-events-none'}`}>
-                          <div className="text-center text-white p-4">
-                            <Info className="h-8 w-8 mx-auto mb-2" />
-                            <p className="text-sm font-medium">Voir les détails</p>
-                          </div>
+                      {/* Overlay avec info au hover */}
+                      <div className={`absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center ${isCurrent ? '' : 'pointer-events-none'}`}>
+                        <div className="text-center text-white p-4">
+                          <Info className="h-8 w-8 mx-auto mb-2" />
+                          <p className="text-sm font-medium">Voir les détails</p>
                         </div>
-                      </TransitionLink>
+                      </div>
                     </div>
 
                     {/* Plaque du tableau */}
@@ -172,7 +183,7 @@ export default function Slider() {
                         </p>
                       )}
                     </div>
-                  </div>
+                  </Link>
                 </div>
               );
             })}
@@ -180,20 +191,24 @@ export default function Slider() {
 
           {/* Boutons de navigation */}
           <button
-            onClick={prev}
-            disabled={isAnimating}
-            className="absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-white/90 hover:bg-white border-2 border-gray-200 hover:border-gray-300 rounded-full p-3 shadow-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed group"
-            aria-label="Tableau précédent"
-          >
+             onClick={prev}
+             disabled={isAnimating}
+             className="absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-white/90 hover:bg-white border-2 border-gray-200 hover:border-gray-300 rounded-full p-3 shadow-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed group"
+             aria-label="Tableau précédent"
+             data-mouse="button"
+             data-mouse-text="Précédent"
+           >
             <ChevronLeft className="h-6 w-6 text-gray-700 group-hover:text-gray-900" />
           </button>
 
           <button
-            onClick={next}
-            disabled={isAnimating}
-            className="absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-white/90 hover:bg-white border-2 border-gray-200 hover:border-gray-300 rounded-full p-3 shadow-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed group"
-            aria-label="Tableau suivant"
-          >
+             onClick={next}
+             disabled={isAnimating}
+             className="absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-white/90 hover:bg-white border-2 border-gray-200 hover:border-gray-300 rounded-full p-3 shadow-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed group"
+             aria-label="Tableau suivant"
+             data-mouse="button"
+             data-mouse-text="Suivant"
+           >
             <ChevronRight className="h-6 w-6 text-gray-700 group-hover:text-gray-900" />
           </button>
         </div>
